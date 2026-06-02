@@ -1,19 +1,13 @@
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
-import { useTheme, useThemeToggle } from '@/hooks/use-theme';
 import { login } from '@/services/auth.service';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert, StyleSheet, TextInput, TouchableOpacity } from 'react-native';
+import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 const LoginScreen = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
     const router = useRouter();
-    const theme = useTheme();
-    const { toggleTheme } = useThemeToggle();
 
     const handleLogin = async () => {
         if (!email || !password) {
@@ -35,16 +29,13 @@ const LoginScreen = () => {
     };
 
     return (
-        <ThemedView style={styles.container}>
-            <TouchableOpacity onPress={toggleTheme} style={styles.themeButton}>
-                <ThemedText type="small" style={styles.themeButtonText}>🌓</ThemedText>
-            </TouchableOpacity>
-            <ThemedText type="title" style={styles.title}>Login</ThemedText>
+        <View style={styles.container}>
+            <Text style={styles.title}>Login</Text>
 
             <TextInput
-                style={[styles.input, { borderColor: theme.backgroundElement, color: theme.text }]}
+                style={styles.input}
                 placeholder="Email"
-                placeholderTextColor={theme.textSecondary}
+                placeholderTextColor="#999"
                 keyboardType="email-address"
                 value={email}
                 onChangeText={setEmail}
@@ -52,9 +43,9 @@ const LoginScreen = () => {
             />
 
             <TextInput
-                style={[styles.input, { borderColor: theme.backgroundElement, color: theme.text }]}
+                style={styles.input}
                 placeholder="Password"
-                placeholderTextColor={theme.textSecondary}
+                placeholderTextColor="#999"
                 secureTextEntry
                 value={password}
                 onChangeText={setPassword}
@@ -66,13 +57,13 @@ const LoginScreen = () => {
                 onPress={handleLogin}
                 disabled={loading}
             >
-                <ThemedText style={styles.buttonText}>{loading ? 'Logging in...' : 'Login'}</ThemedText>
+                <Text style={styles.buttonText}>{loading ? 'Logging in...' : 'Login'}</Text>
             </TouchableOpacity>
 
             <TouchableOpacity onPress={() => router.push('/(auth)/register')}>
-                <ThemedText type="link" style={styles.link}>Don't have an account? Register</ThemedText>
+                <Text style={styles.link}>Don't have an account? Register</Text>
             </TouchableOpacity>
-        </ThemedView>
+        </View>
     );
 };
 
@@ -81,35 +72,30 @@ export default LoginScreen;
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        padding: Spacing.three,
+        padding: 20,
         justifyContent: 'center',
-    },
-    themeButton: {
-        position: 'absolute',
-        top: Spacing.three,
-        right: Spacing.three,
-        padding: Spacing.one,
-    },
-    themeButtonText: {
-        fontSize: 24,
+        backgroundColor: '#fff',
     },
     title: {
-        marginBottom: Spacing.three,
+        fontSize: 24,
+        fontWeight: 'bold',
+        marginBottom: 20,
         textAlign: 'center',
     },
     input: {
         borderWidth: 1,
+        borderColor: '#ddd',
         borderRadius: 8,
-        padding: Spacing.two,
-        marginBottom: Spacing.two,
+        padding: 12,
+        marginBottom: 15,
         fontSize: 16,
     },
     button: {
         backgroundColor: '#007AFF',
-        paddingVertical: Spacing.two,
+        paddingVertical: 12,
         borderRadius: 8,
         alignItems: 'center',
-        marginTop: Spacing.two,
+        marginTop: 10,
     },
     buttonDisabled: {
         opacity: 0.5,
@@ -120,7 +106,9 @@ const styles = StyleSheet.create({
         fontWeight: '600',
     },
     link: {
+        color: '#007AFF',
         textAlign: 'center',
-        marginTop: Spacing.two,
+        marginTop: 15,
+        fontSize: 14,
     },
 });
