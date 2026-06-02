@@ -1,11 +1,24 @@
-import { Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
-export default function ProfileScreen() {
+const ProfileScreen = () => {
     return (
-        <View>
-            <Text>
-                Sample Profile Screen
-            </Text>
+        <View style={styles.container}>
+            <Text style={styles.text}>Sample Profile Screen</Text>
         </View>
-    )
-}
+    );
+};
+
+export default ProfileScreen;
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: '#fff',
+    },
+    text: {
+        fontSize: 18,
+        fontWeight: '600',
+    },
+});
