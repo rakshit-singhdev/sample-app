@@ -1,4 +1,5 @@
-import { login } from '@/services/auth.service';
+
+import { useLogin } from '@/hooks/auth/useLogin.js';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
@@ -6,27 +7,29 @@ import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'reac
 const LoginScreen = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const [showPassword, setShowPassword] = useState(false);
-    const [loading, setLoading] = useState(false);
     const router = useRouter();
 
-    const handleLogin = async () => {
+    const loginMutation = useLogin();
+
+    const handleLogin = () => {
         if (!email || !password) {
             Alert.alert('Error', 'Please fill in all fields');
             return;
         }
 
-        setLoading(true);
-        try {
-            const result = await login(email, password);
-            console.log('Login successful:', result);
-            Alert.alert('Success', 'Login successful!');
-            router.replace('/(protected)');
-        } catch (error: any) {
-            Alert.alert('Login Failed', error.message || 'Invalid credentials');
-        } finally {
-            setLoading(false);
-        }
+        loginMutation.mutate(
+            { email, password },
+            {
+                onSuccess: (data) => {
+                    console.log('Login success:', data);
+                    Alert.alert('Success', 'Login successful!');
+                    router.replace('/(protected)');
+                },
+                onError: (error: any) => {
+                    Alert.alert('Login Failed', error.message || 'Invalid credentials');
+                },
+            }
+        );
     };
 
     return (
@@ -36,29 +39,30 @@ const LoginScreen = () => {
             <TextInput
                 style={styles.input}
                 placeholder="Email"
-                placeholderTextColor="#999"
-                keyboardType="email-address"
                 value={email}
                 onChangeText={setEmail}
-                editable={!loading}
+                keyboardType="email-address"
             />
 
             <TextInput
                 style={styles.input}
                 placeholder="Password"
-                placeholderTextColor="#999"
-                secureTextEntry={!showPassword}
+                secureTextEntry
                 value={password}
                 onChangeText={setPassword}
-                editable={!loading}
             />
 
             <TouchableOpacity
-                style={[styles.button, loading && styles.buttonDisabled]}
+                style={[
+                    styles.button,
+                    loginMutation.isPending && styles.buttonDisabled,
+                ]}
                 onPress={handleLogin}
-                disabled={loading}
+                disabled={loginMutation.isPending}
             >
-                <Text style={styles.buttonText}>{loading ? 'Logging in...' : 'Login'}</Text>
+                <Text style={styles.buttonText}>
+                    {loginMutation.isPending ? 'Logging in...' : 'Login'}
+                </Text>
             </TouchableOpacity>
 
             <TouchableOpacity onPress={() => router.push('/(auth)/register')}>
