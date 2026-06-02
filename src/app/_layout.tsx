@@ -1,6 +1,6 @@
+import { ThemeProvider as CustomThemeProvider } from '@/contexts/ThemeContext';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { useColorScheme } from 'react-native';
-import { ThemeProvider as CustomThemeProvider } from '@/contexts/ThemeContext';
 
 export default function RootLayout() {
     const colorScheme = useColorScheme();

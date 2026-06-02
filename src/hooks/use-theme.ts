@@ -3,10 +3,10 @@
  * https://docs.expo.dev/guides/color-schemes/
  */
 
-import { useContext } from 'react';
 import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
 import { ThemeContext } from '@/contexts/ThemeContext';
+import { useColorScheme } from '@/hooks/use-color-scheme';
+import { useContext } from 'react';
 
 export function useTheme() {
   const themeContext = useContext(ThemeContext);
