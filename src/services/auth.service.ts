@@ -1,4 +1,4 @@
-import { USER_GENDER, USER_ROLE } from '@/types/user.js';
+import { USER_GENDER, USER_ROLE } from '@/types/user';
 import { API_BASE_URL } from '../constants/api';
 
 export async function login(
@@ -13,12 +13,12 @@ export async function login(
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-                email,
+                usernameOrEmail: email,
                 password,
             }),
         }
     );
-
+    console.log(response)
     const data = await response.json();
 
     if (!response.ok) {
